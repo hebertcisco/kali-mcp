@@ -75,7 +75,43 @@ fn stdio_supports_initialize_list_and_call_without_non_protocol_stdout() {
         .iter()
         .map(|tool| tool["name"].as_str().unwrap())
         .collect();
-    assert_eq!(names, ["nmap_scan", "nuclei_scan", "sqlmap_check"]);
+    assert_eq!(
+        names,
+        [
+            "amass_scan",
+            "apktool_decode",
+            "commix_check",
+            "exploitdb_papers",
+            "findomain_scan",
+            "gdb_debug",
+            "gophish_start",
+            "gospider_crawl",
+            "hashcat_crack",
+            "hydra_crack",
+            "jboss_linux_run",
+            "jboss_win_run",
+            "john_crack",
+            "medusa_crack",
+            "metagoofil_scan",
+            "msf_pattern",
+            "msfconsole_run",
+            "msfvenom_generate",
+            "mxcheck_scan",
+            "ncrack_crack",
+            "nmap_scan",
+            "nuclei_scan",
+            "rebind_run",
+            "setoolkit_run",
+            "smtp_user_enum",
+            "spiderfoot_scan",
+            "sqlmap_check",
+            "sqlninja_check",
+            "sqlsus_check",
+            "swaks_verify",
+            "tcpdump_capture",
+            "wpscan_scan",
+        ]
+    );
     let call = &response_by_id(3)["result"];
     assert_eq!(call["isError"], false);
     assert!(call["content"][0]["text"]
